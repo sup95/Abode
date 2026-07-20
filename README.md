@@ -22,6 +22,17 @@ bun run build
 bun run preview
 ```
 
+
+## Google Analytics
+
+Create a Google Analytics 4 web stream and copy its measurement ID, which starts with `G-`. Set it as a Vite environment variable before running or deploying the site:
+
+```bash
+VITE_GA_MEASUREMENT_ID=G-XXXXXXXXXX bun run build
+```
+
+For local setup, copy `.env.example` to `.env.local` and replace the placeholder value. If `VITE_GA_MEASUREMENT_ID` is unset, the analytics script is not loaded.
+
 ## Project structure
 
 - `index.html` - homepage
