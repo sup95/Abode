@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>A few talks | Supriya Srivatsa</title>
+  <meta name="description" content="A few talks and conference conversations by Supriya Srivatsa." />
+  <link rel="canonical" href="https://www.supriyasrivatsa.com/talks" />
+  <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Federo&family=Limelight&family=Poiret+One&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/src/styles.css" />
+</head>
+
+<body class="route-talks">
+  <main class="talks-shell">
+    <header class="talks-heading">
+      <h1>TALKS</h1>
+      <p class="talks-intro">A few places I’ve had the pleasure of sharing ideas. Pick a talk to take a look.</p>
+    </header>
+
+    <div class="talks-layout">
+      <section class="talk-list" aria-label="Talks">
+        <button class="talk-item" type="button" aria-pressed="false" data-media="[]">
+          <span class="talk-conference">DevConf</span>
+          <span class="talk-title">Monolith to... Monolith</span>
+          <span class="talk-meta"><span>2023</span><span>Cape Town</span></span>
+        </button>
+        <button class="talk-item" type="button" aria-pressed="false" data-media="[]">
+          <span class="talk-conference">Craft Conference</span>
+          <span class="talk-title">Monolith to Monolith</span>
+          <span class="talk-meta"><span>2023</span><span>Budapest</span></span>
+        </button>
+        <button class="talk-item" type="button" aria-pressed="false" data-media='[{"type":"photo","src":"/assets/talks/leaddev-london-stage.jpg","label":"LeadDev London stage"},{"type":"photo","src":"/assets/talks/leaddev-london-speaker.jpg","label":"Speaking at LeadDev London"},{"type":"video","embed":"https://www.youtube-nocookie.com/embed/BsvAk2Y5n4o","label":"LeadDev London talk video"}]'>
+          <span class="talk-conference">LeadDev London</span>
+          <span class="talk-title">Why We Are Writing A Monolith, Not A Microservice</span>
+          <span class="talk-meta"><span>2022</span><span>London</span></span>
+        </button>
+        <button class="talk-item" type="button" aria-pressed="false" data-media="[]">
+          <span class="talk-conference">ACCU Conference</span>
+          <span class="talk-title">Going Multiplatform with Kotlin</span>
+          <span class="talk-meta"><span>2019</span><span>Bristol</span></span>
+        </button>
+        <button class="talk-item" type="button" aria-pressed="false" data-media="[]">
+          <span class="talk-conference">ACCU Conference</span>
+          <span class="talk-title">The Story of Villagers, Marbles and Oh, A Blockchain</span>
+          <span class="talk-meta"><span>2019</span><span>Bristol</span></span>
+        </button>
+        <button class="talk-item" type="button" aria-pressed="false" data-media="[]">
+          <span class="talk-conference">Great Indian Developer Summit</span>
+          <span class="talk-title">Townhall Panel Discussion</span>
+          <span class="talk-meta"><span>2018</span><span>Bengaluru</span></span>
+        </button>
+        <button class="talk-item" type="button" aria-pressed="false" data-media="[]">
+          <span class="talk-conference">Google Developer Group, Chennai</span>
+          <span class="talk-title">TensorFlow for (truly) Mobile Machine Learning</span>
+          <span class="talk-meta"><span>2018</span><span>Chennai</span></span>
+        </button>
+        <p class="talks-back"><a href="/">Back home</a></p>
+      </section>
+
+      <aside class="talk-visual" aria-label="Selected talk media" hidden>
+        <div class="talk-media-frame">
+          <img class="talk-media-image" alt="" hidden />
+          <iframe class="talk-media-video" title="LeadDev London talk video" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen hidden></iframe>
+          <div class="talk-image-placeholder" role="img" aria-label="Placeholder for talk media">
+            <span class="talk-media-label">Talk photo</span>
+            <small>Image placeholder</small>
+          </div>
+          <button class="talk-media-arrow talk-media-previous" type="button" aria-label="Previous media" hidden></button>
+          <button class="talk-media-arrow talk-media-next" type="button" aria-label="Next media" hidden></button>
+        </div>
+        <p class="talk-image-caption" aria-live="polite"></p>
+      </aside>
+    </div>
+  </main>
+  <script>
+    const talkItems = document.querySelectorAll('.talk-item');
+    const visual = document.querySelector('.talk-visual');
+    const caption = document.querySelector('.talk-image-caption');
+    const mediaLabel = document.querySelector('.talk-media-label');
+    const mediaType = document.querySelector('.talk-image-placeholder small');
+    const mediaImage = document.querySelector('.talk-media-image');
+    const mediaVideo = document.querySelector('.talk-media-video');
+    const mediaPlaceholder = document.querySelector('.talk-image-placeholder');
+    const previous = document.querySelector('.talk-media-previous');
+    const next = document.querySelector('.talk-media-next');
+    let currentMedia = [];
+    let currentIndex = 0;
+
+    function showMedia(index) {
+      currentIndex = (index + currentMedia.length) % currentMedia.length;
+      const item = currentMedia[currentIndex];
+      const label = item.type === 'video' ? 'Talk video' : 'Talk photo';
+      mediaVideo.src = 'about:blank';
+      mediaVideo.hidden = true;
+      if (item.src) {
+        mediaImage.src = item.src;
+        mediaImage.alt = item.label;
+        mediaImage.hidden = false;
+        mediaPlaceholder.hidden = true;
+      } else if (item.embed) {
+        mediaImage.hidden = true;
+        mediaPlaceholder.hidden = true;
+        mediaVideo.src = item.embed;
+        mediaVideo.hidden = false;
+      } else {
+        mediaImage.hidden = true;
+        mediaPlaceholder.hidden = false;
+        mediaPlaceholder.classList.toggle('is-video', item.type === 'video');
+        mediaLabel.textContent = label;
+        mediaType.textContent = item.label;
+        mediaPlaceholder.setAttribute('aria-label', `${label} placeholder`);
+      }
+      caption.textContent = `${currentIndex + 1} of ${currentMedia.length} · ${item.label}`;
+    }
+
+    function moveMedia(direction) {
+      showMedia(currentIndex + direction);
+    }
+
+    previous.addEventListener('click', () => moveMedia(-1));
+    next.addEventListener('click', () => moveMedia(1));
+
+    talkItems.forEach((item) => {
+      item.addEventListener('click', () => {
+        talkItems.forEach((talk) => talk.setAttribute('aria-pressed', String(talk === item)));
+        currentMedia = JSON.parse(item.dataset.media);
+        currentIndex = 0;
+        visual.hidden = currentMedia.length === 0;
+        if (currentMedia.length) {
+          showMedia(0);
+          const hasMultiple = currentMedia.length > 1;
+          previous.hidden = next.hidden = !hasMultiple;
+          if (window.matchMedia('(orientation: portrait), (max-width: 700px)').matches) {
+            visual.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+          }
+        }
+      });
+    });
+  </script>
+</body>
+
+</html>

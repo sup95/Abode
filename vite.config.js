@@ -6,7 +6,8 @@ export default defineConfig({
     rollupOptions: {
       input: {
         home: resolve(__dirname, 'index.html'),
-        bookshelf: resolve(__dirname, 'bookshelf.html')
+        bookshelf: resolve(__dirname, 'bookshelf.html'),
+        talks: resolve(__dirname, 'talks.html')
       }
     }
   }
