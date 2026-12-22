@@ -26,6 +26,7 @@ bun run preview
 
 - `index.html` - homepage
 - `bookshelf.html` - bookshelf page
+- `talks.html` - talks page
 - `src/styles.css` - global styles
 - `vite.config.js` - multi-page build inputs
 - `bookshelf/README.md` - source content area for the bookshelf section
@@ -37,3 +38,4 @@ bun run preview
 
 - `/` - responsive homepage
 - `/bookshelf` - bookshelf page
+- `/talks` - talks page
